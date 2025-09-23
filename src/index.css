@@ -194,10 +194,10 @@ html {
   --primary: #e91e63;
   --primary-light: #f8bbd9;
   --primary-dark: #c2185b;
-  --background-light: #E9B3FB;
+  --background-light: #44328b;
   --background-dark: #101c22;
-  --light-purple: #E9B3FB;
-  --light-purple-dark: #E0A3F5;
+  --light-purple: #44328b;
+  --light-purple-dark: #44328b;
 }
 
 body {
@@ -207,7 +207,7 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: linear-gradient(135deg, #E9B3FB 0%, #E0A3F5 100%);
+  background: linear-gradient(135deg, #44328b 0%, #44328b 100%);
   min-height: 100vh;
 }
 

@@ -4,7 +4,9 @@ import { useAuth } from '../contexts/AuthContext';
 
 const PricingPage: React.FC = () => {
   const [isYearly, setIsYearly] = useState(false);
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [selectedPlan, setSelectedPlan] = useState('');
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { user } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -110,23 +112,36 @@ const PricingPage: React.FC = () => {
 
   const getButtonClasses = (variant: 'primary' | 'outline') => {
     if (variant === 'primary') {
-      return 'bg-primary text-white font-semibold py-3 px-8 rounded-lg hover:bg-primary/90 focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-all duration-200';
+      return 'bg-gradient-to-r from-green-500 to-cyan-500 text-white font-semibold py-3 px-8 rounded-lg hover:from-green-600 hover:to-cyan-600 focus:ring-2 focus:ring-green-400 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105 hover:shadow-lg hover:shadow-green-400/30';
     }
-    return 'bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-semibold py-3 px-8 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-all duration-200';
+    return 'bg-white dark:bg-gray-800 border border-green-400/30 dark:border-green-400/60 text-gray-700 dark:text-gray-300 font-semibold py-3 px-8 rounded-lg hover:bg-green-50 dark:hover:bg-gray-700 focus:ring-2 focus:ring-green-400 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105';
   };
 
   return (
-    <div className="bg-gradient-to-br from-background-light via-primary-light/30 to-primary/20 dark:from-background-dark dark:via-primary-dark/20 dark:to-primary/10 font-display text-gray-900 dark:text-gray-100 min-h-screen relative overflow-hidden">
+    <div className="bg-gradient-to-br from-background-light via-green-900/30 to-cyan-900/20 dark:from-background-dark dark:via-green-900/20 dark:to-cyan-900/10 font-display text-gray-900 dark:text-gray-100 min-h-screen relative overflow-hidden">
       <div className="flex flex-col min-h-screen relative overflow-hidden">
         {/* Background particles */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-1/4 left-1/4 w-3 h-3 bg-primary/30 rounded-full animate-float blur-sm"></div>
-          <div className="absolute top-1/3 right-1/3 w-2 h-2 bg-primary/50 rounded-full animate-float" style={{animationDelay: '1s'}}></div>
-          <div className="absolute bottom-1/4 left-1/2 w-2.5 h-2.5 bg-primary/40 rounded-full animate-float" style={{animationDelay: '2s'}}></div>
+          <div className="absolute top-1/4 left-1/4 w-3 h-3 bg-green-400/30 rounded-full animate-float blur-sm"></div>
+          <div className="absolute top-1/3 right-1/3 w-2 h-2 bg-cyan-400/50 rounded-full animate-float" style={{animationDelay: '1s'}}></div>
+          <div className="absolute bottom-1/4 left-1/2 w-2.5 h-2.5 bg-green-400/40 rounded-full animate-float" style={{animationDelay: '2s'}}></div>
+
+          {/* Additional neon effects */}
+          <div className="absolute top-1/4 right-1/4 w-16 h-16 bg-cyan-400/8 rounded-full blur-xl animate-morph"></div>
+          <div className="absolute bottom-1/4 left-1/4 w-20 h-20 bg-green-400/6 rounded-full blur-2xl animate-float" style={{animationDelay: '3s'}}></div>
+          <div className="absolute top-3/4 right-1/6 w-12 h-12 bg-cyan-400/7 rounded-full blur-xl animate-pulse" style={{animationDelay: '1.5s'}}></div>
+
+          {/* Neon grid lines */}
+          <div className="absolute inset-0 opacity-10">
+            <div className="absolute top-0 left-1/4 w-px h-full bg-gradient-to-b from-transparent via-green-400 to-transparent"></div>
+            <div className="absolute top-0 right-1/4 w-px h-full bg-gradient-to-b from-transparent via-cyan-400 to-transparent"></div>
+            <div className="absolute top-1/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-green-400 to-transparent"></div>
+            <div className="absolute bottom-1/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent"></div>
+          </div>
         </div>
 
         <header className="relative z-10 p-4">
-          <Link to="/" className="flex items-center text-primary hover:text-primary/80 transition-colors">
+          <Link to="/" className="flex items-center text-green-400 hover:text-green-300 transition-colors">
             <span className="material-symbols-outlined mr-2">arrow_back</span>
             Back to Home
           </Link>
@@ -136,10 +151,10 @@ const PricingPage: React.FC = () => {
           <div className="max-w-7xl mx-auto">
             {/* Header Section */}
             <div className="text-center mb-12">
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+              <h1 className="text-4xl md:text-5xl font-bold text-green-400 drop-shadow-[0_0_20px_rgba(74,222,128,0.9)] dark:text-green-300 dark:drop-shadow-[0_0_20px_rgba(74,222,128,1)] mb-4 animate-glow">
                 Simple, Transparent Pricing
               </h1>
-              <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-8">
+              <p className="text-xl text-red-600 dark:text-red-400 max-w-3xl mx-auto mb-8">
                 Choose the plan that fits your needs. All plans include our core features with different usage limits.
               </p>
 
@@ -191,13 +206,13 @@ const PricingPage: React.FC = () => {
                   key={plan.id}
                   className={`glass rounded-2xl p-6 border backdrop-blur-sm relative ${
                     plan.popular
-                      ? 'border-primary/40 ring-2 ring-primary/20'
-                      : 'border-primary/20'
+                      ? 'border-green-400/40 ring-2 ring-green-400/20'
+                      : 'border-green-400/20'
                   }`}
                 >
                   {plan.popular && (
                     <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                      <span className="bg-primary text-white px-4 py-1 rounded-full text-sm font-medium">
+                      <span className="bg-gradient-to-r from-green-500 to-cyan-500 text-white px-4 py-1 rounded-full text-sm font-medium animate-glow">
                         Most Popular
                       </span>
                     </div>
@@ -207,7 +222,7 @@ const PricingPage: React.FC = () => {
                     <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
                       {plan.name}
                     </h3>
-                    <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">
+                    <p className="text-red-600 dark:text-red-400 text-sm mb-4">
                       {plan.description}
                     </p>
                     <div className="mb-4">
@@ -222,7 +237,7 @@ const PricingPage: React.FC = () => {
 
                   <ul className="space-y-3 mb-6">
                     {plan.features.map((feature, index) => (
-                      <li key={index} className="flex items-center text-sm text-gray-600 dark:text-gray-400">
+                      <li key={index} className="flex items-center text-sm text-red-600 dark:text-red-400">
                         <span className="material-symbols-outlined text-primary text-sm mr-2">check_circle</span>
                         {feature}
                       </li>
@@ -231,11 +246,11 @@ const PricingPage: React.FC = () => {
 
                   {plan.limitations.length > 0 && (
                     <div className="mb-6">
-                      <p className="text-xs text-gray-500 dark:text-gray-500 mb-2 font-medium">Limitations:</p>
+                      <p className="text-xs text-red-500 dark:text-red-500 mb-2 font-medium">Limitations:</p>
                       <ul className="space-y-1">
                         {plan.limitations.map((limitation, index) => (
-                          <li key={index} className="flex items-center text-xs text-gray-500 dark:text-gray-500">
-                            <span className="material-symbols-outlined text-gray-400 text-xs mr-1">info</span>
+                          <li key={index} className="flex items-center text-xs text-red-500 dark:text-red-500">
+                            <span className="material-symbols-outlined text-red-400 text-xs mr-1">info</span>
                             {limitation}
                           </li>
                         ))}
@@ -254,8 +269,8 @@ const PricingPage: React.FC = () => {
             </div>
 
             {/* FAQ Section */}
-            <div className="glass rounded-2xl p-8 border border-primary/20 backdrop-blur-sm">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">
+            <div className="glass rounded-2xl p-8 border border-green-400/20 backdrop-blur-sm">
+              <h2 className="text-2xl font-bold text-green-400 drop-shadow-[0_0_15px_rgba(74,222,128,0.9)] dark:text-green-300 dark:drop-shadow-[0_0_15px_rgba(74,222,128,1)] mb-6 text-center animate-glow">
                 Frequently Asked Questions
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -263,7 +278,7 @@ const PricingPage: React.FC = () => {
                   <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
                     Can I change plans anytime?
                   </h3>
-                  <p className="text-gray-600 dark:text-gray-400 text-sm">
+                  <p className="text-red-600 dark:text-red-400 text-sm">
                     Yes, you can upgrade or downgrade your plan at any time. Changes take effect immediately.
                   </p>
                 </div>
@@ -271,7 +286,7 @@ const PricingPage: React.FC = () => {
                   <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
                     What happens if I exceed my limit?
                   </h3>
-                  <p className="text-gray-600 dark:text-gray-400 text-sm">
+                  <p className="text-red-600 dark:text-red-400 text-sm">
                     You'll be notified and can either upgrade your plan or purchase additional credits.
                   </p>
                 </div>
@@ -279,7 +294,7 @@ const PricingPage: React.FC = () => {
                   <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
                     Is there a free trial?
                   </h3>
-                  <p className="text-gray-600 dark:text-gray-400 text-sm">
+                  <p className="text-red-600 dark:text-red-400 text-sm">
                     Yes! Our Free plan gives you 10 requests to try all features before upgrading.
                   </p>
                 </div>
@@ -287,7 +302,7 @@ const PricingPage: React.FC = () => {
                   <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
                     Do you offer refunds?
                   </h3>
-                  <p className="text-gray-600 dark:text-gray-400 text-sm">
+                  <p className="text-red-600 dark:text-red-400 text-sm">
                     We offer a 30-day money-back guarantee for all paid plans.
                   </p>
                 </div>

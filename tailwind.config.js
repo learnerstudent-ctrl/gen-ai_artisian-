@@ -10,7 +10,7 @@ module.exports = {
         primary: "#e91e63",
         "primary-light": "#f8bbd9",
         "primary-dark": "#c2185b",
-        "background-light": "#ffffff",
+        "background-light": "#44328b",
         "background-dark": "#101c22",
       },
       fontFamily: {

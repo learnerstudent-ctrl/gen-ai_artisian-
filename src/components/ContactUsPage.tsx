@@ -301,9 +301,9 @@ const ContactUsPage: React.FC = () => {
                 <div className="glass p-4 rounded-xl border border-primary/10 text-center hover:border-primary/30 transition-all duration-300">
                   <h4 className="font-bold text-slate-900 dark:text-white text-xl">3. Mohit</h4>
                   <p className="text-slate-600 dark:text-slate-400 mt-2">Product Manager</p>
-                  <a href="javascript:void(0)" className="text-blue-500 hover:text-blue-700 text-xs flex items-center gap-1 mt-1 justify-center" title="Click for direct connect">
-                    LinkedIn <span className="material-symbols-outlined text-xs">open_in_new</span>
-                  </a>
+                  <span className="text-blue-500 text-xs flex items-center gap-1 mt-1 justify-center" title="LinkedIn profile coming soon">
+                    LinkedIn <span className="material-symbols-outlined text-xs">schedule</span>
+                  </span>
                 </div>
                 <div className="glass p-4 rounded-xl border border-primary/10 text-center hover:border-primary/30 transition-all duration-300">
                   <h4 className="font-bold text-slate-900 dark:text-white text-xl">4. Anant Rai</h4>

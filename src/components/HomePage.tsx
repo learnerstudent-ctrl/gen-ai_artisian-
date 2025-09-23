@@ -15,50 +15,216 @@ const HomePage: React.FC = () => {
   };
 
   return (
-    <div className="bg-gradient-to-br from-background-light via-primary-light/30 to-primary/20 dark:from-background-dark dark:via-primary-dark/20 dark:to-primary/10 font-display text-gray-900 dark:text-gray-100 min-h-screen relative overflow-hidden">
-      <div className="flex flex-col min-h-screen relative overflow-hidden">
-        {/* Enhanced Animated background particles */}
-        <div className="absolute inset-0 overflow-hidden">
-          {/* Main floating particles */}
-          <div className="absolute top-1/4 left-1/4 w-3 h-3 bg-primary/30 rounded-full animate-float blur-sm"></div>
-          <div className="absolute top-1/3 right-1/3 w-2 h-2 bg-primary/50 rounded-full animate-float" style={{animationDelay: '1s'}}></div>
-          <div className="absolute bottom-1/4 left-1/2 w-2.5 h-2.5 bg-primary/40 rounded-full animate-float" style={{animationDelay: '2s'}}></div>
-          <div className="absolute top-1/2 right-1/4 w-1.5 h-1.5 bg-primary/60 rounded-full animate-float" style={{animationDelay: '0.5s'}}></div>
+    <div style={{ minHeight: '100vh', position: 'relative' }}>
+      {/* Futuristic Hero Section */}
+      <section style={{
+        minHeight: '100vh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        position: 'relative',
+        background: 'var(--gradient-primary)',
+        overflow: 'hidden'
+      }}>
+        {/* Animated Background Elements */}
+        <div style={{
+          position: 'absolute',
+          top: '10%',
+          left: '10%',
+          width: '100px',
+          height: '100px',
+          borderRadius: '50%',
+          background: 'var(--primary-neon)',
+          opacity: '0.1',
+          animation: 'floating 6s ease-in-out infinite'
+        }}></div>
+        <div style={{
+          position: 'absolute',
+          top: '20%',
+          right: '15%',
+          width: '60px',
+          height: '60px',
+          borderRadius: '50%',
+          background: 'var(--secondary-neon)',
+          opacity: '0.1',
+          animation: 'floating 8s ease-in-out infinite reverse'
+        }}></div>
+        <div style={{
+          position: 'absolute',
+          bottom: '30%',
+          left: '20%',
+          width: '80px',
+          height: '80px',
+          borderRadius: '50%',
+          background: 'var(--accent-neon)',
+          opacity: '0.1',
+          animation: 'floating 7s ease-in-out infinite'
+        }}></div>
 
-          {/* Additional advanced particles */}
-          <div className="absolute top-1/6 left-1/3 w-1 h-1 bg-pink-400/40 rounded-full animate-morph"></div>
-          <div className="absolute bottom-1/3 right-1/6 w-2 h-2 bg-rose-400/30 rounded-full animate-float" style={{animationDelay: '3s'}}></div>
-          <div className="absolute top-2/3 left-1/6 w-1.5 h-1.5 bg-rose-400/35 rounded-full animate-pulse" style={{animationDelay: '1.5s'}}></div>
+        <div style={{ textAlign: 'center', zIndex: 2, maxWidth: '900px', padding: '0 20px' }}>
+          <h1 className="neon-text" style={{ fontSize: '4rem', marginBottom: '20px', fontWeight: 'bold' }}>
+            🚀 AI SCRAPING & CONTENT GENERATION
+          </h1>
+          <p style={{
+            fontSize: '1.5rem',
+            color: 'var(--text-secondary)',
+            marginBottom: '40px',
+            lineHeight: '1.6'
+          }}>
+            Experience the future of web automation with cutting-edge AI technology
+          </p>
 
-          {/* Geometric shapes */}
-          <div className="absolute top-1/5 right-1/5 w-1 h-4 bg-gradient-to-b from-primary/20 to-transparent rotate-12 animate-float" style={{animationDelay: '2.5s'}}></div>
-          <div className="absolute bottom-1/5 left-1/4 w-3 h-1 bg-gradient-to-r from-pink-400/25 to-transparent animate-shimmer"></div>
-        </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '20px', marginBottom: '40px' }}>
+            <Link to="/upload" className="btn-futuristic">
+              <span style={{ marginRight: '10px' }}>⚡</span>
+              Start Scraping
+            </Link>
+            <Link to="/storytelling" className="btn-futuristic">
+              <span style={{ marginRight: '10px' }}>🤖</span>
+              AI Content
+            </Link>
+            <Link to="/quick-scrape" className="btn-futuristic">
+              <span style={{ marginRight: '10px' }}>⚡</span>
+              Quick Demo
+            </Link>
+          </div>
 
-        <header className="relative flex items-center justify-center h-[60vh] min-h-[400px] bg-cover bg-center animate-fade-in" style={{backgroundImage: 'linear-gradient(rgba(16, 28, 34, 0.7) 0%, rgba(16, 28, 34, 0.9) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDmm9Ki0eU3YPVY-0IZN8_hak-YOf4YeYGWdA-PUu5F93Pvh2Zz0PW7aMEep8lrSBatkC9m5pFwcq_pEP7eK8_MEYYj4Old-t-jGExs5dEirrTdMVzLq-n3AylYTj8wp9ZN8OcUArBOyOBirG1b2i0iEi9Fl-LoO_0rYSU-4-dZ5p4jrtaWnkJ5OmYkWAjafBYhbGmJcke1uDEMA6F0rM1RB61mMzwo85NgwTdVqQhoMy2hrHHx1IUaKAdeSQ4ZqMbLyWMnClqLxrE")'}}>
-          <div className="text-center px-4 animate-slide-up">
-            <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tighter animate-glow bg-gradient-to-r from-white via-yellow-100 to-white bg-clip-text text-transparent drop-shadow-lg">
-              Crafting the Future of Handmade Goods
-            </h1>
-            <p className="mt-6 max-w-2xl mx-auto text-xl text-gray-200 leading-relaxed">
-              Empowering artisans with AI to showcase and sell their unique creations in a global marketplace.
-            </p>
-            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-6">
-              <Link to="/upload" className="group w-full sm:w-auto flex items-center justify-center px-8 py-4 rounded-xl bg-primary text-white font-semibold shadow-2xl hover:shadow-primary/50 transition-all duration-300 transform hover:scale-105 animate-glow">
-                <span className="material-symbols-outlined mr-3 group-hover:animate-bounce">upload</span>
-                Upload Product
-              </Link>
-              <Link to="/quick-scrape" className="group w-full sm:w-auto flex items-center justify-center px-8 py-4 rounded-xl glass text-white font-semibold backdrop-blur-md border border-white/30 hover:bg-white/10 transition-all duration-300 transform hover:scale-105">
-                <span className="material-symbols-outlined mr-3 group-hover:animate-pulse">document_scanner</span>
-                Start Scrape
-              </Link>
-              <Link to="/contact" className="group w-full sm:w-auto flex items-center justify-center px-8 py-4 rounded-xl glass text-white font-semibold backdrop-blur-md border border-white/30 hover:bg-white/10 transition-all duration-300 transform hover:scale-105">
-                <span className="material-symbols-outlined mr-3 group-hover:animate-pulse">feedback</span>
-                Feedback
-              </Link>
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+            gap: '20px',
+            maxWidth: '800px',
+            margin: '0 auto'
+          }}>
+            <div className="glass-card" style={{ padding: '20px', textAlign: 'center' }}>
+              <div className="neon-text" style={{ fontSize: '2rem', marginBottom: '10px' }}>⚡</div>
+              <h3 style={{ color: 'var(--text-primary)', marginBottom: '10px' }}>Lightning Fast</h3>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '14px' }}>
+                Process thousands of pages in seconds
+              </p>
+            </div>
+            <div className="glass-card" style={{ padding: '20px', textAlign: 'center' }}>
+              <div className="neon-text" style={{ fontSize: '2rem', marginBottom: '10px' }}>🛡️</div>
+              <h3 style={{ color: 'var(--text-primary)', marginBottom: '10px' }}>Secure & Safe</h3>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '14px' }}>
+                Enterprise-grade security protocols
+              </p>
+            </div>
+            <div className="glass-card" style={{ padding: '20px', textAlign: 'center' }}>
+              <div className="neon-text" style={{ fontSize: '2rem', marginBottom: '10px' }}>🎯</div>
+              <h3 style={{ color: 'var(--text-primary)', marginBottom: '10px' }}>AI-Powered</h3>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '14px' }}>
+                Advanced machine learning algorithms
+              </p>
             </div>
           </div>
-        </header>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section style={{ padding: '100px 20px', background: 'var(--dark-bg)' }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+          <h2 className="neon-text" style={{ fontSize: '3rem', textAlign: 'center', marginBottom: '60px' }}>
+            🚀 Revolutionary Features
+          </h2>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '40px' }}>
+            <div className="glass-card" style={{ padding: '30px' }}>
+              <div className="neon-text" style={{ fontSize: '3rem', marginBottom: '20px' }}>🤖</div>
+              <h3 style={{ color: 'var(--text-primary)', marginBottom: '15px', fontSize: '1.5rem' }}>
+                AI-Powered Scraping
+              </h3>
+              <p style={{ color: 'var(--text-secondary)', lineHeight: '1.6' }}>
+                Advanced machine learning algorithms that can extract data from any website with human-like precision.
+              </p>
+            </div>
+
+            <div className="glass-card" style={{ padding: '30px' }}>
+              <div className="neon-text" style={{ fontSize: '3rem', marginBottom: '20px' }}>⚡</div>
+              <h3 style={{ color: 'var(--text-primary)', marginBottom: '15px', fontSize: '1.5rem' }}>
+                Lightning Fast Processing
+              </h3>
+              <p style={{ color: 'var(--text-secondary)', lineHeight: '1.6' }}>
+                Process thousands of pages simultaneously with our distributed computing architecture.
+              </p>
+            </div>
+
+            <div className="glass-card" style={{ padding: '30px' }}>
+              <div className="neon-text" style={{ fontSize: '3rem', marginBottom: '20px' }}>🛡️</div>
+              <h3 style={{ color: 'var(--text-primary)', marginBottom: '15px', fontSize: '1.5rem' }}>
+                Enterprise Security
+              </h3>
+              <p style={{ color: 'var(--text-secondary)', lineHeight: '1.6' }}>
+                Bank-level encryption and security protocols to protect your data and operations.
+              </p>
+            </div>
+
+            <div className="glass-card" style={{ padding: '30px' }}>
+              <div className="neon-text" style={{ fontSize: '3rem', marginBottom: '20px' }}>📊</div>
+              <h3 style={{ color: 'var(--text-primary)', marginBottom: '15px', fontSize: '1.5rem' }}>
+                Real-time Analytics
+              </h3>
+              <p style={{ color: 'var(--text-secondary)', lineHeight: '1.6' }}>
+                Monitor your scraping operations with detailed analytics and performance metrics.
+              </p>
+            </div>
+
+            <div className="glass-card" style={{ padding: '30px' }}>
+              <div className="neon-text" style={{ fontSize: '3rem', marginBottom: '20px' }}>🔧</div>
+              <h3 style={{ color: 'var(--text-primary)', marginBottom: '15px', fontSize: '1.5rem' }}>
+                Easy Integration
+              </h3>
+              <p style={{ color: 'var(--text-secondary)', lineHeight: '1.6' }}>
+                Simple API endpoints and comprehensive documentation for seamless integration.
+              </p>
+            </div>
+
+            <div className="glass-card" style={{ padding: '30px' }}>
+              <div className="neon-text" style={{ fontSize: '3rem', marginBottom: '20px' }}>🎯</div>
+              <h3 style={{ color: 'var(--text-primary)', marginBottom: '15px', fontSize: '1.5rem' }}>
+                Smart Automation
+              </h3>
+              <p style={{ color: 'var(--text-secondary)', lineHeight: '1.6' }}>
+                Intelligent scheduling and automation features to optimize your workflow.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Call to Action Section */}
+      <section style={{
+        padding: '100px 20px',
+        background: 'var(--gradient-secondary)',
+        textAlign: 'center'
+      }}>
+        <h2 className="neon-text" style={{ fontSize: '3rem', marginBottom: '30px' }}>
+          Ready to Experience the Future?
+        </h2>
+        <p style={{
+          fontSize: '1.3rem',
+          color: 'var(--text-secondary)',
+          marginBottom: '40px',
+          maxWidth: '600px',
+          margin: '0 auto 30px'
+        }}>
+          Join thousands of users who have revolutionized their workflow with our AI-powered platform.
+        </p>
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '20px' }}>
+          <Link to="/signup" className="btn-futuristic" style={{ fontSize: '1.1rem', padding: '15px 40px' }}>
+            🚀 Get Started Now
+          </Link>
+          <Link to="/services" className="btn-futuristic" style={{ fontSize: '1.1rem', padding: '15px 40px' }}>
+            📋 View All Services
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default HomePage;
         <main className="flex-grow p-4 md:p-8 relative">
           <div className="max-w-6xl mx-auto">
             {/* About Us Section */}
