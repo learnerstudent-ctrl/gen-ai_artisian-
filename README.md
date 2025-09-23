@@ -60,8 +60,5 @@ A scalable digital platform that empowers local artisans to showcase their creat
 
 ---
 
-## Quick Setup (For Developers)
-1. Clone the repository:  
-```bash
-git clone <your-repo-url>
-cd <your-repo-folder>
+
+
