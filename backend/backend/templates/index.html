@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@1.8.1/dist/model-viewer.js"></script>
+    <title>AI Artisan Assistant</title>
+    <style>
+        .container {
+            max-width: 800px;
+            margin: auto;
+            font-family: Arial, sans-serif;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        form {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+        .result {
+            margin-top: 20px;
+        }
+        .card {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        .card h3 {
+            margin-top: 0;
+        }
+        ul {
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AI Artisan Assistant 🎨</h1>
+        <form method="POST" action="/upload" enctype="multipart/form-data">
+            <div>
+                <label for="photo">Upload Photo of Pottery:</label>
+                <input type="file" id="photo" name="photo" accept="image/*" required>
+            </div>
+            <div>
+                <label for="artist_name">Artist's Name:</label>
+                <input type="text" id="artist_name" name="artist_name" required placeholder="Enter artist's name">
+            </div>
+            <div>
+                <label for="artist_history">Artist's History:</label>
+                <textarea id="artist_history" name="artist_history" rows="4" placeholder="Describe the artist's history and journey"></textarea>
+            </div>
+            <div>
+                <label for="years_active">Years Active in Craft:</label>
+                <input type="number" id="years_active" name="years_active" required placeholder="Number of years the artist has been active">
+            </div>
+           
+            <input type="submit" value="Generate Content">
+        </form>
+
+        {% if result %}
+        <div class="result">
+            <h2>✨ Generated Content</h2>
+
+            <div class="card">
+                <h3>📌 Title</h3>
+                <p>{{ result.title }}</p>
+            </div>
+<img src="{{ image }}" alt="Uploaded Pottery" style="max-width: 100%; border-radius: 10px;">
+
+            <div class="card">
+                <h3>📝 Description</h3>
+                <p>{{ result.description }}</p>
+            </div>
+              <div class="card">
+                <h3>🎨 Artist Details</h3>
+                <p>{{ result.artist_details }}</p> <!-- Display the artist's details here -->
+            </div>
+            <div class="card">
+    <h3>💰 Price Range Suggestion</h3>
+    <p>{{ result.price_range | safe }}</p>
+</div>
+            <div class="card">
+    <h3>🏬 Offline Opportunities</h3>
+    <p>-{{ result.opportunities | safe }}</p>
+</div>
+    <div class="card">
+    <h3>📢 Marketing Copies & Hashtags</h3>
+    <p>{{ result.marketing_copies | safe }}</p>
+</div>
+            <div class="card">
+                <h3>💡 Chatbot Suggestion</h3>
+                <p>{{ result.chatbot_suggestion | safe }}</p>
+            </div>
+        </div>
+
+        
+        <div class="card" style="margin-top: 30px;">
+    <h3>🤖 Buyer Chatbot</h3>
+    <div id="chatbox" style="height: 250px; overflow-y: auto; border: 1px solid #ccc; padding: 10px; background: #fff; border-radius: 5px;">
+        <!-- Chat messages will appear here -->
+    </div>
+    <input type="text" id="chat-input" placeholder="Ask a question..." style="width: 80%; padding: 8px; margin-top: 10px;">
+   <button id="enter-vr" style="margin-top: 20px; padding: 10px; font-size: 16px; background-color: #4CAF50; color: white; border: none; border-radius: 5px; z-index: 100;">
+    View in VR
+</button>
+</div>
+
+<script>
+    const chatbox = document.getElementById('chatbox');
+    const input = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('send-btn');
+
+    function appendMessage(sender, message) {
+        const div = document.createElement('div');
+        div.style.marginBottom = '10px';
+        div.innerHTML = `<strong>${sender}:</strong> ${message}`;
+        chatbox.appendChild(div);
+        chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    sendBtn.addEventListener('click', () => {
+        const question = input.value.trim();
+        if (!question) return;
+        appendMessage('You', question);
+        input.value = '';
+        fetch('/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ question })
+        })
+        .then(res => res.json())
+        .then(data => {
+            appendMessage('Chatbot', data.answer);
+        })
+        .catch(() => {
+            appendMessage('Chatbot', 'Sorry, something went wrong.');
+        });
+    });
+
+    input.addEventListener('keypress', e => {
+        if (e.key === 'Enter') {
+            sendBtn.click();
+        }
+    });
+</script>
+{% endif %}
+    </div>
+</body>
+</html>

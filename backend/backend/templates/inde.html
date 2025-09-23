@@ -1,0 +1,31 @@
+<!-- Include the model-viewer script -->
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@1.8.1/dist/model-viewer.js"></script>
+
+<!-- Display the 3D model -->
+<model-viewer
+    id="pottery-model"
+    src="{{ image }}" <!-- Use the enhanced image or 3D model path here -->
+    alt="Pottery"
+    auto-rotate
+    camera-controls
+    ar
+    vr
+    ar-modes="webxr scene-viewer quick-look"
+    vr-mode-ui="true" <!-- Enable the VR button -->
+    style="width: 100%; height: 500px;">
+</model-viewer>
+
+<!-- Add a button to manually enter VR mode -->
+<button id="enter-vr" style="margin-top: 20px; padding: 10px; font-size: 16px; background-color: #4CAF50; color: white; border: none; border-radius: 5px;">
+    View in VR
+</button>
+
+<script>
+  // Handle VR button click
+  const enterVRButton = document.getElementById("enter-vr");
+  const modelViewer = document.getElementById("pottery-model");
+
+  enterVRButton.addEventListener("click", () => {
+    modelViewer.enterVR();
+  });
+</script>
